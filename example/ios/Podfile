@@ -41,6 +41,16 @@ target 'AmityReactNativeSocialUiKitExample' do
     # marks as deprecated, and the pod compiles deprecation warnings as errors.
     # Do not fail the build on deprecation warnings in the WebRTC pods.
     installer.pods_project.targets.each do |target|
+      # fmt 11.0.2 (pinned by React Native) uses consteval format strings that
+      # newer Apple clang (Xcode 26.4+) rejects in format-inl.h with "call to
+      # consteval function ... is not a constant expression". Compiling the fmt
+      # pod as C++17 makes fmt fall back to its non-consteval code path.
+      if target.name == 'fmt'
+        target.build_configurations.each do |build_config|
+          build_config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
+        end
+      end
+
       if target.name.downcase.include?('webrtc')
         target.build_configurations.each do |build_config|
           build_config.build_settings['GCC_TREAT_WARNINGS_AS_ERRORS'] = 'NO'
