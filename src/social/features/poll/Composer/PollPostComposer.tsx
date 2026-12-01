@@ -38,6 +38,8 @@ import {
 } from './components/PollDurationBottomSheet';
 import { replaceTriggerValues } from 'react-native-controlled-mentions';
 import useMention from '../../../hooks/useMention';
+import { useKeyboardStatus } from '../../../hooks/useKeyboardStatus';
+import { useAncestorOffset } from '../../../../core/hooks/useAncestorOffset';
 import { IMentionPosition } from '../../../../core/types';
 import { useUIKitDispatch } from '../../../../core/stores/store';
 
@@ -157,6 +159,10 @@ export default AmityPollPostComposerPage;
 const PollPostComposer = () => {
   const dispatch = useUIKitDispatch();
   const { styles } = useStyles();
+  const contentRef = useRef<View>(null);
+  const { ancestorOffset, measureAncestorOffset } =
+    useAncestorOffset(contentRef);
+  const { isKeyboardShowing } = useKeyboardStatus();
   const { apiRegion, client } = useAuth();
   const { addPostToGlobalFeed } = globalFeedSlice.actions;
   const { showToast, hideToast } = useToast();
@@ -356,23 +362,32 @@ const PollPostComposer = () => {
         isBtnDisable={isBtnDisable}
         handleCreatePost={handleCreatePost}
       />
-      <KeyboardAvoidingView style={styles.fillSpace}>
-        <ScrollView
-          contentContainerStyle={styles.form}
-          showsVerticalScrollIndicator={true}
-        >
-          <PollQuestion renderInput={renderInput} />
-          <PollOptions
-            onPressAddOption={onPressAddOption}
-            onChangeOptionText={onChangeOptionText}
-            onPressRemoveOption={onPressRemoveOption}
-          />
-          <View style={styles.divider} />
-          <PollSelection />
-          <View style={styles.divider} />
-          <PollDuration />
-        </ScrollView>
-        {renderSuggestions({ type: 'post' })}
+      <KeyboardAvoidingView
+        style={styles.fillSpace}
+        behavior="padding"
+        enabled={Platform.OS === 'ios' || isKeyboardShowing}
+        keyboardVerticalOffset={ancestorOffset}
+        onLayout={measureAncestorOffset}
+      >
+        <View ref={contentRef} style={styles.fillSpace}>
+          <ScrollView
+            contentContainerStyle={styles.form}
+            showsVerticalScrollIndicator={true}
+            keyboardShouldPersistTaps="handled"
+          >
+            <PollQuestion renderInput={renderInput} />
+            <PollOptions
+              onPressAddOption={onPressAddOption}
+              onChangeOptionText={onChangeOptionText}
+              onPressRemoveOption={onPressRemoveOption}
+            />
+            <View style={styles.divider} />
+            <PollSelection />
+            <View style={styles.divider} />
+            <PollDuration />
+          </ScrollView>
+          {renderSuggestions({ type: 'post' })}
+        </View>
       </KeyboardAvoidingView>
       <BottomSheet
         ref={bottomSheetRef}
