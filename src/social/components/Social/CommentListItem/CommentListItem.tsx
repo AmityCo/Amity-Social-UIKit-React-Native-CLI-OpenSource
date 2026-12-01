@@ -33,7 +33,7 @@ import {
   isReportTarget,
   unReportTargetById,
 } from '../../../../core/legacy/feed';
-import EditCommentModal from '../../legacy/EditCommentModal';
+import type { RequestCommentEdit } from '../../legacy/EditCommentModal/useEditCommentModal';
 import { useTheme } from 'react-native-paper';
 import type { MyMD3Theme } from '../../../../core/providers/AmityUIKitProvider';
 import { useNavigation } from '@react-navigation/native';
@@ -78,6 +78,9 @@ export interface ICommentList {
   disabledInteraction?: boolean;
   disabledComment?: boolean;
   onNavigate?: (userId: string) => void;
+  // The list owns the edit screen; a Modal inside this row closes on
+  // Android when the keyboard scrolls the row out of view.
+  onRequestEdit: RequestCommentEdit;
 }
 
 const CommentListItem = ({
@@ -88,6 +91,7 @@ const CommentListItem = ({
   disabledInteraction,
   disabledComment,
   onNavigate,
+  onRequestEdit,
 }: ICommentList) => {
   const theme = useTheme() as MyMD3Theme;
   const styles = useStyles();
@@ -127,7 +131,6 @@ const CommentListItem = ({
   const [textComment, setTextComment] = useState<string>(data?.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
-  const [editCommentModal, setEditCommentModal] = useState<boolean>(false);
   const [isEditComment, setIsEditComment] = useState<boolean>(false);
   const slideAnimation = useRef(new Animated.Value(0)).current;
   const [isReactionListVisible, setIsReactionListVisible] =
@@ -297,17 +300,13 @@ const CommentListItem = ({
     ],
   };
 
-  const openEditCommentModal = () => {
-    setIsVisible(false);
-    setEditCommentModal(true);
-  };
   const onEditComment = (editText: string) => {
     setIsEditComment(true);
-    setEditCommentModal(false);
     setTextComment(editText);
   };
-  const onCloseEditCommentModal = () => {
-    setEditCommentModal(false);
+  const openEditCommentModal = () => {
+    setIsVisible(false);
+    onRequestEdit(commentDetail, onEditComment);
   };
 
   const onHandleReply = () => {
@@ -433,6 +432,7 @@ const CommentListItem = ({
               }
               onDelete={onDelete}
               onNavigate={onNavigate}
+              onRequestEdit={onRequestEdit}
             />
           )}
           {isOpenReply && (
@@ -444,6 +444,7 @@ const CommentListItem = ({
                   commentDetail={item}
                   onDelete={onDelete}
                   onNavigate={onNavigate}
+                  onRequestEdit={onRequestEdit}
                 />
               )}
               // Id alone: with the position in the key, a new reply above
@@ -549,12 +550,6 @@ const CommentListItem = ({
           </Animated.View>
         </Pressable>
       </Modal>
-      <EditCommentModal
-        visible={editCommentModal}
-        commentDetail={commentDetail}
-        onFinishEdit={onEditComment}
-        onClose={onCloseEditCommentModal}
-      />
       <AmityReactionListComponent
         isModalVisible={isReactionListVisible}
         onCloseModal={() => setIsReactionListVisible(false)}
