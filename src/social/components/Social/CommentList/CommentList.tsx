@@ -32,6 +32,7 @@ import { lock } from '../../../../core/assets/icons';
 import { Typography } from '../../../../core/components/Typography/Typography';
 import { MAX_MENTION_USERS } from '../../../../core/constants';
 import useAuth from '../../../../core/hooks/useAuth';
+import { useEditCommentModal } from '../../legacy/EditCommentModal/useEditCommentModal';
 
 interface ICommentListProp {
   postId: string;
@@ -86,6 +87,7 @@ const CommentList: FC<ICommentListProp> = ({
   const [inputBarHeight, setInputBarHeight] = useState(0);
 
   const { showCommentErrorToast } = useToast();
+  const { requestEdit, editCommentModal } = useEditCommentModal();
   const { renderInput, renderSuggestions } = useMention({
     value: inputMessage,
     onChange: setInputMessage,
@@ -353,6 +355,7 @@ const CommentList: FC<ICommentListProp> = ({
               disabledComment={disabledComment}
               disabledInteraction={disabledInteraction}
               onNavigate={onNavigate}
+              onRequestEdit={requestEdit}
             />
           );
         }}
@@ -370,6 +373,7 @@ const CommentList: FC<ICommentListProp> = ({
         onEndReached={() => onNextPageRef.current && onNextPageRef.current()}
       />
       {renderFooterComponent()}
+      {editCommentModal}
     </View>
   );
 };

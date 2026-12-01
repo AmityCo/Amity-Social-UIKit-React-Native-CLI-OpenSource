@@ -12,6 +12,7 @@ import CommentAdComponent from '../../../../components/CommentAdComponent/Commen
 import { usePaginatorApi } from '../../../../hooks/usePaginator';
 import { useCommentAdImpression } from '../../../../hooks/useCommentAdImpression';
 import { isPendingComment, isVisibleComment } from '../../../../utils';
+import { useEditCommentModal } from '../../../../components/legacy/EditCommentModal/useEditCommentModal';
 import { useStyles } from './styles';
 
 export interface IComment {
@@ -66,6 +67,7 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
   const [isLoading, setIsLoading] = useState(true);
 
   const { handleViewChange } = useCommentAdImpression();
+  const { requestEdit, editCommentModal } = useEditCommentModal();
 
   const { itemWithAds } = usePaginatorApi<IComment>({
     items: commentList,
@@ -192,6 +194,7 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
             onClickReply={handleClickReply}
             postType={postType}
             disabledInteraction={disabledInteraction}
+            onRequestEdit={requestEdit}
           />
         </View>
       );
@@ -201,6 +204,7 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
       handleClickReply,
       isLoading,
       onDeleteComment,
+      requestEdit,
       postType,
       themeStyles.colors.baseShade2,
       themeStyles.colors.baseShade4,
@@ -229,6 +233,7 @@ const AmityPostCommentComponent: FC<AmityPostCommentComponentType> = ({
         }}
         onViewableItemsChanged={handleViewChange}
       />
+      {editCommentModal}
     </View>
   );
 };
