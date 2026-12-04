@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@amityco/ts-sdk-react-native@7.34.1":
-  version "7.34.1"
-  resolved "https://registry.yarnpkg.com/@amityco/ts-sdk-react-native/-/ts-sdk-react-native-7.34.1.tgz#ecfdd7251aff3486ef918b63ae8ebc158d35eb93"
-  integrity sha512-p1henztZKPTk2Nv4Bjz2UglRp/WsZCOtJVfyK6ksmYHbEfCEd5aKQ+UpHDkRXABRpndWp148o7+plcluE5216Q==
+"@amityco/ts-sdk-react-native@7.35.0":
+  version "7.35.0"
+  resolved "https://registry.yarnpkg.com/@amityco/ts-sdk-react-native/-/ts-sdk-react-native-7.35.0.tgz#f6850c2a65af5640957b27b46ac62f7545d23ab1"
+  integrity sha512-q12fX570uFT3UMrT4j4T5FWYippe4t819zGGwQLdrcanI4DmV1WoKh/aJhp13E1wNtTiOYFhKotXZ9j78wpFHw==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.7"
     "@react-native-community/netinfo" "^9.4.1"
