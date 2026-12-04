@@ -32,7 +32,7 @@ import {
   isReportTarget,
   unReportTargetById,
 } from '../../../../../core/legacy/feed';
-import EditCommentModal from '../../EditCommentModal';
+import type { RequestCommentEdit } from '../../EditCommentModal/useEditCommentModal';
 import { useTheme } from 'react-native-paper';
 import type { MyMD3Theme } from '../../../../../core/providers/AmityUIKitProvider';
 import { IMentionPosition } from '../../../../../core/types';
@@ -73,6 +73,9 @@ export interface IReplyCommentList {
   commentDetail: IComment;
   onDelete?: (commentId: string) => void;
   onNavigate?: (userId: string) => void;
+  // The comment list owns the edit screen; a Modal inside this row closes on
+  // Android when the keyboard scrolls the row out of view.
+  onRequestEdit?: RequestCommentEdit;
 }
 
 export default function ReplyCommentList({
@@ -80,6 +83,7 @@ export default function ReplyCommentList({
   onDelete,
   commentId,
   onNavigate,
+  onRequestEdit,
 }: IReplyCommentList) {
   const {
     // commentId,
@@ -107,7 +111,6 @@ export default function ReplyCommentList({
   const [textComment, setTextComment] = useState<string>(data.text);
   const [isVisible, setIsVisible] = useState(false);
   const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
-  const [editCommentModal, setEditCommentModal] = useState<boolean>(false);
   const [isEditComment, setIsEditComment] = useState<boolean>(false);
   const slideAnimation = useRef(new Animated.Value(0)).current;
   const [commentMentionPosition, setCommentMentionPosition] = useState<
@@ -210,17 +213,13 @@ export default function ReplyCommentList({
     ],
   };
 
-  const openEditCommentModal = () => {
-    setIsVisible(false);
-    setEditCommentModal(true);
-  };
   const onEditComment = (editText: string) => {
     setIsEditComment(true);
-    setEditCommentModal(false);
     setTextComment(editText);
   };
-  const onCloseEditCommentModal = () => {
-    setEditCommentModal(false);
+  const openEditCommentModal = () => {
+    setIsVisible(false);
+    onRequestEdit?.(commentDetail, onEditComment);
   };
 
   const onPressReplyReaction = () => {
@@ -392,12 +391,6 @@ export default function ReplyCommentList({
           </Animated.View>
         </Pressable>
       </Modal>
-      <EditCommentModal
-        visible={editCommentModal}
-        commentDetail={commentDetail}
-        onFinishEdit={onEditComment}
-        onClose={onCloseEditCommentModal}
-      />
       <AmityReactionListComponent
         isModalVisible={isReactionListVisible}
         onCloseModal={() => setIsReactionListVisible(false)}

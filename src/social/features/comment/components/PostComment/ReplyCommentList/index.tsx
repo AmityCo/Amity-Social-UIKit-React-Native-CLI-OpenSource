@@ -32,7 +32,7 @@ import {
   isReportTarget,
   unReportTargetById,
 } from '../../../../../../core/legacy/feed';
-import EditCommentModal from '../../../../../components/legacy/EditCommentModal';
+import type { RequestCommentEdit } from '../../../../../components/legacy/EditCommentModal/useEditCommentModal';
 import { useTheme } from 'react-native-paper';
 import type { MyMD3Theme } from '../../../../../../core/providers/AmityUIKitProvider';
 import { IMentionPosition } from '../../../../../../core/types';
@@ -75,12 +75,15 @@ export interface IReplyCommentList {
   commentId: string;
   commentDetail: IComment;
   onDelete?: (commentId: string) => void;
+  // The comment list owns the edit screen; see CommentListItem.
+  onRequestEdit: RequestCommentEdit;
 }
 
 const ReplyCommentList = ({
   commentDetail,
   onDelete,
   commentId,
+  onRequestEdit,
 }: IReplyCommentList) => {
   const {
     data,
@@ -111,7 +114,6 @@ const ReplyCommentList = ({
   const [isVisible, setIsVisible] = useState(false);
   const [isReactionListVisible, setIsReactionListVisible] = useState(false);
   const [isReportByMe, setIsReportByMe] = useState<boolean>(false);
-  const [editCommentModal, setEditCommentModal] = useState<boolean>(false);
   const [isEditComment, setIsEditComment] = useState<boolean>(false);
   const slideAnimation = useRef(new Animated.Value(0)).current;
   const navigation =
@@ -208,17 +210,13 @@ const ReplyCommentList = ({
     ],
   };
 
-  const openEditCommentModal = () => {
-    setIsVisible(false);
-    setEditCommentModal(true);
-  };
   const onEditComment = (editText: string) => {
     setIsEditComment(true);
-    setEditCommentModal(false);
     setTextComment(editText);
   };
-  const onCloseEditCommentModal = () => {
-    setEditCommentModal(false);
+  const openEditCommentModal = () => {
+    setIsVisible(false);
+    onRequestEdit(commentDetail, onEditComment);
   };
 
   const onPressCommentReaction = () => {
@@ -401,12 +399,6 @@ const ReplyCommentList = ({
           </Animated.View>
         </Pressable>
       </Modal>
-      <EditCommentModal
-        visible={editCommentModal}
-        commentDetail={commentDetail}
-        onFinishEdit={onEditComment}
-        onClose={onCloseEditCommentModal}
-      />
       {isReactionListVisible && (
         <AmityReactionListComponent
           referenceId={commentId}

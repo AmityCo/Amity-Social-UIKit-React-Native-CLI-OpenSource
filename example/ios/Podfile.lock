@@ -1,5 +1,5 @@
 PODS:
-  - amity-react-native-social-ui-kit (4.1.0):
+  - amity-react-native-social-ui-kit (4.4.0):
     - boost
     - DoubleConversion
     - fast_float
@@ -3563,7 +3563,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
 SPEC CHECKSUMS:
-  amity-react-native-social-ui-kit: 0b7fb024325d42acf6e55059e311f7d65038b9e7
+  amity-react-native-social-ui-kit: 1c4e15de975bb61dc3902dd507ded306e6ad45c9
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
   BVLinearGradient: cb006ba232a1f3e4f341bb62c42d1098c284da70
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
@@ -3676,6 +3676,6 @@ SPEC CHECKSUMS:
   WebRTC-SDK: 40d4f5ba05cadff14e4db5614aec402a633f007e
   Yoga: 689c8e04277f3ad631e60fe2a08e41d411daf8eb
 
-PODFILE CHECKSUM: 5db9c601e47469775e14ec1ec94ac3938c983374
+PODFILE CHECKSUM: 411e0fd656b63516284a6055723078c40ea6b12e
 
 COCOAPODS: 1.16.2
