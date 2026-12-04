@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [4.4.1](https://github.com/AmityCo/Amity-Social-UIKit-React-Native-OpenSource/compare/v4.4.0...v4.4.1) (2026-12-04)
+
+### Bug Fixes
+
+- PDT-7555 - edit comment/reply modal dismissed by keyboard on Android ([07b10ff](https://github.com/AmityCo/Amity-Social-UIKit-React-Native-OpenSource/commit/07b10ff1779f2090f41743848d1443fc1f57e5b4))
+- PDT-7556 - poll composer controls hidden behind keyboard ([34be1d3](https://github.com/AmityCo/Amity-Social-UIKit-React-Native-OpenSource/commit/34be1d31957ec2f3503075562d7d491c20408db6))
+
 ## [4.4.0](https://github.com/AmityCo/Amity-Social-UIKit-React-Native-OpenSource/compare/v4.3.1...v4.4.0) (2026-11-27)
 
 ### Features
