@@ -4,6 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { ERROR_CODE } from '../constants';
 import { resolveString } from '../localization';
 import { appendFileToFormData } from '../utils/fileUpload';
+import { getUprightImageUri } from '../utils/imageOrientation';
 
 type UploadImageResponse = Awaited<
   ReturnType<typeof FileRepository.uploadImage>
@@ -39,13 +40,14 @@ export function useUpload() {
     altText,
   }: UploadSingleImageParams) => {
     const formData = new FormData();
-    const parts = file.split('/');
+    const uploadFile = await getUprightImageUri(file);
+    const parts = uploadFile.split('/');
     const fileName = parts[parts.length - 1];
 
     // Attach the file as a React-Native { uri, name, type } multipart part.
     // This works on both the Old and New (Bridgeless) Architecture and is what
     // the SDK's uploadImage expects (it reads files[0].name for preferredFilename).
-    appendFileToFormData(formData, 'files', file, fileName, 'image/jpeg');
+    appendFileToFormData(formData, 'files', uploadFile, fileName, 'image/jpeg');
 
     return await mutateAsync(
       {

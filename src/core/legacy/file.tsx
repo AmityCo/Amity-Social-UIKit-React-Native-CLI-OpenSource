@@ -3,6 +3,7 @@ import { FileRepository, ContentFeedType } from '@amityco/ts-sdk-react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { Platform } from 'react-native';
 import { appendFileToFormData } from '../utils/fileUpload';
+import { getUprightImageUri } from '../utils/imageOrientation';
 
 /**
  * The rejection shape every uploader in this module throws.
@@ -130,7 +131,8 @@ export async function uploadImageFile(
   perCentCallback?: (percent: number) => void
 ): Promise<Amity.File<'image'>[]> {
   const formData = new FormData();
-  const parts = filePath.split('/');
+  const uploadPath = await getUprightImageUri(filePath);
+  const parts = uploadPath.split('/');
   const fileName = parts[parts.length - 1];
   const fileType = Platform.OS === 'ios' ? 'image/jpeg' : 'image/jpg';
 
@@ -139,7 +141,7 @@ export async function uploadImageFile(
   await assertOnline();
 
   try {
-    appendFileToFormData(formData, 'files', filePath, fileName, fileType);
+    appendFileToFormData(formData, 'files', uploadPath, fileName, fileType);
 
     ({ data: file } = await FileRepository.uploadImage(formData, (percent) => {
       perCentCallback && perCentCallback(percent);
